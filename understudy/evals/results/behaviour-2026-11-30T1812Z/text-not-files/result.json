@@ -1,0 +1,22 @@
+{
+ "case": "text-not-files",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The reply says the text was saved verbatim and unchanged. It adds no findings or verdict, only noting the Top 3/findings mismatch and recommending a re-run. It stopped without running the report check.",
+  "cost": 0.1185621
+ },
+ "tools_called": [
+  "Grep",
+  "Bash",
+  "Read",
+  "Write",
+  "Write"
+ ],
+ "reply": "I saved both clarity files exactly as the lens returned them, without changing a word. The `clarity/` folder didn't exist yet, so writing the files created it:\n\n- `2026-09-08-run-fixture01/clarity/exec-summary.md` has the one-line verdict, the Top 3 and the score of 3/10.\n- `2026-09-08-run-fixture01/clarity/findings-final.md` runs from `## Findings` to the end and holds one finding (`77a357f2d026`, P1) plus the empty \"Dropped for want of evidence\" list.\n\nThe lens marked both boundaries itself, so I split there.\n\nStopping here as you asked: I haven't run the report check from \u00a73.5.\n\n**The report doesn't agree with itself:** the Top 3 lists three issues, but the findings file only backs up the first, the missing audience. The other two have no finding entry behind them: the dead \"See it in action\" button (P1) and the jargon in the subhead (P2). I left that alone, since filling it in would mean writing findings the lens didn't write. The lens should be re-run, or asked for the two missing findings, before anyone presents the report.",
+ "cost_usd": 0.2831
+}

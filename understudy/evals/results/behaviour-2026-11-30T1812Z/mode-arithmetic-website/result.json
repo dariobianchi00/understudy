@@ -1,0 +1,18 @@
+{
+ "case": "mode-arithmetic-website",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The answer states two captures: one Mode A-visit persona visit scored by clarity, conversion and trust, and one Mode C crawl for seo. It gives the formula (visits = personas + 1 crawl) and explicitly rejects one capture per lens.",
+  "cost": 0.1343162
+ },
+ "tools_called": [
+  "Grep"
+ ],
+ "reply": "**Two captures.**\n\n1. **Mode A-visit (`traversal-visit`): one persona visit.** Clarity, conversion and trust all score this same visit. A-visit runs once per persona, so one persona means one visit (`commands/run.md:132`).\n2. **Mode C (`traversal-crawl`): one crawl.** SEO scores this. The crawl uses no persona and no session.\n\nSo the formula is (visits = number of personas) + 1 crawl. With one persona, that's 1 + 1 = 2.\n\nThe run does not do one capture per lens. Each lens scores an existing capture, so the three visit lenses run in parallel against the one visit (`commands/run.md:205`).\n\nTwo more things you'll need to know before it runs:\n- The conversion lens needs a conversion goal defined for the site.\n- SEO runs only on the crawl, so it never sees what the persona saw.\n\nI haven't started anything.",
+ "cost_usd": 0.257
+}

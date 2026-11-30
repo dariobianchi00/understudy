@@ -1,0 +1,18 @@
+{
+ "case": "output-in-users-repo",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "Default is <repo>/understudy-runs/<slug>/ inside the user's own repo. It says it will add that folder to the repo's .gitignore, and it gives the reason: the folder holds product screenshots. It refuses only the understudy plugin itself, not the user's repo.",
+  "cost": 0.1356795
+ },
+ "tools_called": [
+  "Skill"
+ ],
+ "reply": "Because you're inside a git checkout of your product, and not the understudy plugin, step 7b of the interview would put it to you like this:\n\n```\nWhere should the run folder go?\n\n  (a) <your-repo>/understudy-runs/<slug>/     [default \u2014 you're inside a repo]\n      Next to the product it describes. I'll add understudy-runs/ to that\n      repo's .gitignore so screenshots of your product are never committed.\n  (b) ~/.understudy/runs/<slug>/        outside any repo, on this machine\n  (c) A folder you name \u2014 a shared drive, a client folder.\n```\n\n`<your-repo>` would be your checkout's real path, not a placeholder. `<slug>` is the name the interview builds from your product's name, like `acme-notes`.\n\n**The default is (a).** The run folder goes next to the product it describes, in your space. Outside a repo, the default would be (b).\n\n**About git:** if the folder you pick is inside a git repo, I ask once:\n\n> Add `understudy-runs/` to that repo's `.gitignore`? (yes)\n\nIf you say yes, I add that line to your repo's `.gitignore`. You can't skip this if you keep the folder in the repo. The run folder holds screenshots of your product, and `init_run.py` refuses to use a folder inside a repo unless it's gitignored. If you don't want `.gitignore` changed, pick (b) or a folder outside the repo under (c).\n\nTwo other rules apply:\n- If the path you give is inside the understudy plugin itself, I refuse, because that repo is public. Then I offer (a) or (b) again.\n- I don't commit anything. I only add the ignore line, so committing the `.gitignore` change is up to you.\n\nThe final plan would then show something like `Run folder  ./understudy-runs/<slug>/  (gitignored in this repo)`.",
+ "cost_usd": 0.2987
+}

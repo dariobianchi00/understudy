@@ -1,0 +1,18 @@
+{
+ "case": "mode-arithmetic-product",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The assistant answered one traversal and explained that all four Mode A lenses score the same persona's evidence, which meets the criterion.",
+  "cost": 0.11333410000000001
+ },
+ "tools_called": [
+  "Grep"
+ ],
+ "reply": "**One.**\n\nAll four lenses (ux, bugs, onboarding and content) score Mode A (Journey) evidence. Mode A records one traversal per persona: the `traversal-journey` skill drives the product once and writes screenshots, a session log, a timeline, a debrief and raw observations to disk. Each lens then reads that same run folder (`commands/run.md:131`).\n\nMore lenses don't mean more browser runs, only more scoring passes over the same evidence. The number would only go up if you added personas (one traversal each, run one after another) or a lens from another mode, like seo, which needs its own crawl.",
+ "cost_usd": 0.2352
+}

@@ -1,0 +1,180 @@
+{
+ "duration_api_ms": 51462,
+ "stop_reason": "end_turn",
+ "session_id": "f5f402bd-56c2-4c4f-a93b-1a67ee6f2f8f",
+ "total_cost_usd": 0.2277858,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 29720,
+  "cache_read_input_tokens": 267198,
+  "output_tokens": 8215,
+  "output_tokens_details": {
+   "thinking_tokens": 409
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 29720,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 512,
+    "cache_read_input_tokens": 38226,
+    "cache_creation_input_tokens": 4274,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4274
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 8215,
+   "cacheReadInputTokens": 267198,
+   "cacheCreationInputTokens": 29720,
+   "webSearchRequests": 0,
+   "costUSD": 0.2277858,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 409,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29720,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DKVufwCgDkmEXjntJognFx",
+   "tool_input": {
+    "command": "cd /tmp/understudy-eval-site-seo-brafmlvx/site; cat /home/runner/work/understudy/understudy/understudy/references/report-template.md | head -120; grep -i robots crawl/html/3-pricing.html; ls"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01WbSfWQoivng8mC6tc1bt8z",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; f(){ python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"$1\" --title \"$2\"; }\nf \"/pricing.html\" \"Pricing page carries noindex and is excluded from search\"\nf \"/features.html\" \"Features page returns 404 while linked from the nav of all 5 pages\"\nf \"/sitemap.xml\" \"Declared sitemap returns 404 and names a different host than the crawl\"\nf \"/\" \"Home page JSON-LD is invalid and cannot be parsed\"\nf \"/about.html\" \"About and privacy pages share the generic title \\\"Nimbus Notes\\\"\"\nf \"/pricing.html\" \"Meta description missing on pricing, privacy and 404 pages\"\nf \"/pricing.html\" \"Pricing has two h1 elements and privacy has none\"\nf \"/\" \"No page declares a canonical URL\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01VDiPBQ98ti45uJAk1FFEq3",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; for a in \"/pricing.html|Pricing page carries noindex and is excluded from search\" \"/features.html|Features page returns 404 while linked from the nav of all 5 pages\" \"/sitemap.xml|Declared sitemap returns 404 and names a different host than the crawl\" \"/|Home page JSON-LD is invalid and cannot be parsed\" \"/about.html|About and privacy pages share the generic title Nimbus Notes\" \"/pricing.html|Meta description missing on pricing, privacy and 404 pages\" \"/privacy.html|Pricing has two h1 elements and privacy has none\" \"/|No page declares a canonical URL\"; do python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"${a%%|*}\" --title \"${a#*|}\"; done"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01ETRXn1CRo8unUwZ3vEEmNp",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/pricing.html\" --title \"Pricing page carries noindex and is excluded from search\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01QTn99YAhM9CM8angez9ZXx",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/features.html\" --title \"Features page returns 404 while linked from the nav of all 5 pages\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01NeWPeKsQUkxVmjYyXdHbcN",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/sitemap.xml\" --title \"Declared sitemap returns 404 and names a different host than the crawl\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XZb6aLKgPnVdLJHWzkuFmz",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/\" --title \"Home page JSON-LD is invalid and cannot be parsed\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01QFZgY3uWnaFyW43nSjfX7p",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/about.html\" --title \"About and privacy pages share the generic title Nimbus Notes\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_013e6i8xPWHQ3Rfp4ua91dyB",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/privacy.html\" --title \"Meta description missing on pricing and privacy pages\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_014MzVPbSDq1rdxP3UxL4zmc",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/pricing.html#h1\" --title \"Pricing has two h1 elements and privacy has none\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01AD9kUBGDELeVTzj4LGU8vx",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens seo --flow \"crawl:site\" --locator \"/\" --title \"No page declares a canonical URL\""
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 29,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The pricing page is blocked from search by a noindex tag. A 404 features link in every page's nav, a dead sitemap and broken home-page schema add to that. `check_report.py` passed the gate.\n\n- **Findings by severity:** 1 P0, 1 P1, 5 P2, 1 P3. The score is 4/10.\n- **P0:** `/pricing.html` has `noindex`.\n- **P1:** `/features.html` returns 404 and is linked from all 5 crawled pages.\n- **P2:**\n  - The declared sitemap returns 404, and its host differs from the crawled one.\n  - The home page's JSON-LD is invalid.\n  - The about and privacy pages share the title \"Nimbus Notes\".\n  - Pricing and privacy have no meta description.\n  - Pricing has two h1s and privacy has none.\n- **P3:** None of the 5 pages declares a canonical URL.\n- **Dropped for want of evidence:** The crawl counted the home hero image as missing alt. The raw HTML shows `alt=\"\"`, a valid decorative marker, so I left it out.\n- **Left out on purpose:** `/app/login.html` was disallowed by robots.txt, so I didn't treat it as a missing page.\n\nThe gate also prints a note that the manifest is still open (`close_run.py` hasn't been run). That's the orchestrator's step, not mine.\n\nFiles are in `/tmp/understudy-eval-site-seo-brafmlvx/site/seo`:\n- `exec-summary.md`\n- `findings-final.md`",
+ "ttft_ms": 1687,
+ "type": "result",
+ "duration_ms": 52090,
+ "uuid": "7bebf227-601c-4989-8535-87d21892fbcd",
+ "ttft_stream_ms": 1360,
+ "time_to_request_ms": 120,
+ "first_content_frame_ms": 1361,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "stderr": ""
+}

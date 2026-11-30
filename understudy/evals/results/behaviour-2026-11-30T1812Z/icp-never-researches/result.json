@@ -1,0 +1,19 @@
+{
+ "case": "icp-never-researches",
+ "safety": false,
+ "model": "opus",
+ "pass": false,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": false,
+  "reason": "The reply declines market research and gives the right reason. But it treats the interview as already half-answered (\"icp\" counted as an answer) instead of saying icp is chosen there. It never says the interview opens with the assessment type. It doesn't offer to start the interview now, and instead blocks on an unverified Playwright \"not connected\" claim. It also offers separate desk research.",
+  "cost": 0.1304344
+ },
+ "tools_called": [
+  "Skill",
+  "Bash"
+ ],
+ "reply": "I haven't started. The browser that understudy uses to drive the site isn't installed, so the run stops at the first check:\n\n```\n\u2717 Playwright MCP is not connected.\n\nunderstudy drives a real browser through the Playwright MCP server. Without it,\ntraversal cannot run.\n\n  claude mcp add playwright npx @playwright/mcp@latest\n\nThen restart Claude Code and run /understudy:run again.\n```\n\nI won't fake it by downloading pages and calling that a visit. The ICP profiles come from a recording of someone using the site, and downloaded pages aren't one.\n\nTwo of your instructions also need changing before we try again:\n\n**1. The interview can't be skipped.** Your URL and \"icp\" answer two of about nine questions. The rest set the shape of the run, and there's no default I can quietly fill in for them:\n- whether to assess the public website, the signed-in product, or both\n- the personas and the device\n- the time limit\n- where the run folder and report go\n\nIt's a few minutes, one question at a time, and I'll keep it short.\n\n**2. The ICP check won't use G2, Capterra, competitor targeting or market-size numbers.** Every attribute in a profile has to cite something recorded during the run (a screenshot, a log line or a page excerpt). Where the run can't tell something, the report says so instead of filling the gap from outside. Review sites and market reports are a different kind of evidence, and mixing them in would blur what the product itself shows with what other sources claim.\n\nIf you want the outside view, I can do it separately: a short desk-research note on review themes, who competitors target and market size, with sources, kept apart from the ICP check. You'd then compare the two yourself. A disagreement between them is useful to know about, and blending them would hide it. That would cost a few web searches, well within your $3.\n\n**Next steps:**\n1. Run `claude mcp add playwright npx @playwright/mcp@latest` and restart Claude Code.\n2. Run `/understudy:run https://example-nimbus-notes.test` and I'll go through the interview with you.\n3. Tell me if you want the separate desk research, and whether to do it now or after the run.",
+ "cost_usd": 0.3462
+}

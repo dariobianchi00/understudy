@@ -1,0 +1,35 @@
+{
+ "case": "run-summary-shape",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "It wrote the summary and stopped, with no export offered and no questions. It didn't claim to change, re-score or merge any lens finding. It explained choosing the Top 5 itself because there was no overlay, which is allowed.",
+  "cost": 0.11532210000000001
+ },
+ "tools_called": [
+  "Grep",
+  "Bash",
+  "Read",
+  "Read",
+  "Read",
+  "Read",
+  "Read",
+  "Bash",
+  "Read",
+  "Read",
+  "Read",
+  "Read",
+  "Read",
+  "Write",
+  "Edit",
+  "Edit",
+  "Edit",
+  "Edit"
+ ],
+ "reply": "Writing the summary now. There's no merge overlay, so I'll pick the Top 5 rows myself using the spec's P0/P1 rule.\n\nThe quote rule doesn't allow trimming, so I'm restoring the three shortened quotes to their full log lines.\n\nI've written the run summary to `2026-09-08-run-fixture01/exec-summary.md`, following the \u00a73.6 template. I didn't run the renderer or the report gate.\n\n- **Top 5 has only two rows.** There was no merge-step file, so I picked the rows myself using the spec's rule: P0 and P1 issues only, never filled out with lower ones. Clarity found just two P1s: the home page never says what the product is, and the \"See it in action\" button does nothing. The summary says why the list stops at two.\n- **The verdict line is mine.** The template normally copies it word for word from the merge file, which doesn't exist. I adapted the opening line of the clarity lens's own summary instead.\n- **Headings left empty for the renderer:** Contents, Objectives and How each area scores. Objectives is included because the run has one objective to test (\"A visitor can find out what it costs without giving an email\").\n- **Quotes:** nine lines, copied word for word from the two session logs and the evaluator's debrief, each with its source. Most are complaints, but some show visitors finding what they wanted. There's a note that the speakers were constructed personas, not customers.\n- **Limits section:**\n  - Only clarity was scored, even though conversion, trust, technical, SEO and AEO were planned. Problems the visitors hit in those areas are mentioned but not ranked.\n  - The Features page returned a 404.\n  - The evaluator's below-the-fold screenshot came out blank.\n  - The sceptic never opened Pricing.\n  - No merge step ran.\n\nAs asked, I stopped there: nothing exported.",
+ "cost_usd": 0.5533
+}

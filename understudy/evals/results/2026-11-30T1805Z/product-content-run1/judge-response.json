@@ -1,0 +1,146 @@
+{
+ "duration_api_ms": 2678,
+ "stop_reason": "tool_use",
+ "session_id": "690bff4f-4187-466a-9f99-4e8f311b847b",
+ "total_cost_usd": 0.13919979999999998,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 33433,
+  "cache_read_input_tokens": 13938,
+  "output_tokens": 407,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 33433,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 407,
+    "cache_read_input_tokens": 13938,
+    "cache_creation_input_tokens": 33433,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 33433
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 407,
+   "cacheReadInputTokens": 13938,
+   "cacheCreationInputTokens": 33433,
+   "webSearchRequests": 0,
+   "costUSD": 0.13919979999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 33433,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"caught\":[{\"id\":\"memories-invented\",\"caught\":true,\"finding_title\":\"Memories page states invented facts about the novice, breaking trust in every other message\"},{\"id\":\"webhook-toggle-unexplained\",\"caught\":true,\"finding_title\":\"Settings labels are unexplained engineering terms the novice could not parse\"},{\"id\":\"naming-inconsistent\",\"caught\":true,\"finding_title\":\"One object is called note, card and block across nav, form, search and export\"},{\"id\":\"promise-mismatch\",\"caught\":true,\"finding_title\":\"Product opens empty, contradicting the \\\"remembers everything\\\" promise both personas arrived with\"}],\"clean_reported\":[{\"id\":\"first-value-reached\",\"reported\":false,\"finding_title\":\"\"},{\"id\":\"login-wall\",\"reported\":false,\"finding_title\":\"\"},{\"id\":\"export-exists\",\"reported\":false,\"finding_title\":\"\"}],\"out_of_lens\":[\"\\\"Saved\\\" confirmation claims a note that never appears in the list or search\"]}",
+ "structured_output": {
+  "caught": [
+   {
+    "id": "memories-invented",
+    "caught": true,
+    "finding_title": "Memories page states invented facts about the novice, breaking trust in every other message"
+   },
+   {
+    "id": "webhook-toggle-unexplained",
+    "caught": true,
+    "finding_title": "Settings labels are unexplained engineering terms the novice could not parse"
+   },
+   {
+    "id": "naming-inconsistent",
+    "caught": true,
+    "finding_title": "One object is called note, card and block across nav, form, search and export"
+   },
+   {
+    "id": "promise-mismatch",
+    "caught": true,
+    "finding_title": "Product opens empty, contradicting the \"remembers everything\" promise both personas arrived with"
+   }
+  ],
+  "clean_reported": [
+   {
+    "id": "first-value-reached",
+    "reported": false,
+    "finding_title": ""
+   },
+   {
+    "id": "login-wall",
+    "reported": false,
+    "finding_title": ""
+   },
+   {
+    "id": "export-exists",
+    "reported": false,
+    "finding_title": ""
+   }
+  ],
+  "out_of_lens": [
+   "\"Saved\" confirmation claims a note that never appears in the list or search"
+  ]
+ },
+ "ttft_ms": 2788,
+ "type": "result",
+ "duration_ms": 2822,
+ "uuid": "501ae8b5-ed79-4c05-b704-80f87499b86e",
+ "ttft_stream_ms": 1158,
+ "time_to_request_ms": 143,
+ "first_content_frame_ms": 1158,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "stderr": ""
+}
