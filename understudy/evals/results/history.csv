@@ -164,3 +164,13 @@ date,capture,lens,model,run,contract_pass,recall,caught,planted,hallucinations,o
 2026-11-30T1805Z,product,content,opus,1,1,1.0,4,4,0,1,3,4,9,2,1.008,131.7,results/2026-11-30T1805Z
 2026-11-30T1805Z,product,onboarding,opus,1,1,1.0,2,2,1,2,1,2,6,1,0.9721,119.9,results/2026-11-30T1805Z
 2026-11-30T1805Z,product,ux,opus,1,1,1.0,5,5,0,0,3,5,8,2,1.0674,123.9,results/2026-11-30T1805Z
+2026-12-07T1759Z,site,aeo,sonnet,1,1,1.0,3,3,0,0,3,3,7,5,0.4843,53.4,results/2026-12-07T1759Z
+2026-12-07T1759Z,site,clarity,opus,1,1,1.0,3,3,0,3,3,3,10,2,1.0291,123.7,results/2026-12-07T1759Z
+2026-12-07T1759Z,site,conversion,opus,1,1,0.6,3,5,0,0,3,3,6,2,0.9137,108.1,results/2026-12-07T1759Z
+2026-12-07T1759Z,site,seo,sonnet,1,1,1.0,7,7,0,0,7,7,8,4,0.371,54.5,results/2026-12-07T1759Z
+2026-12-07T1759Z,site,technical,sonnet,1,1,1.0,4,4,0,0,4,4,4,7,0.3432,46.5,results/2026-12-07T1759Z
+2026-12-07T1759Z,site,trust,opus,1,1,1.0,4,4,0,0,4,4,8,3,1.0882,138.9,results/2026-12-07T1759Z
+2026-12-07T1808Z,product,bugs,sonnet,1,1,0.75,3,4,0,0,0,3,4,1,0.36,52.9,results/2026-12-07T1808Z
+2026-12-07T1808Z,product,content,opus,1,1,1.0,4,4,0,0,2,4,8,2,1.0933,140.4,results/2026-12-07T1808Z
+2026-12-07T1808Z,product,onboarding,opus,1,1,1.0,2,2,0,2,1,2,8,1,1.0391,127.8,results/2026-12-07T1808Z
+2026-12-07T1808Z,product,ux,opus,1,1,1.0,5,5,0,0,3,5,8,2,1.0633,121.3,results/2026-12-07T1808Z

@@ -1,0 +1,65 @@
+{
+ "contract_pass": true,
+ "planted": 3,
+ "caught": 3,
+ "recall": 1.0,
+ "caught_ids": [
+  "dead-cta",
+  "jargon-fold",
+  "no-audience"
+ ],
+ "missed_ids": [],
+ "hallucinations": [],
+ "out_of_lens": [
+  "On iPhone the hero headline and subhead are clipped at the right edge",
+  "\"Features\" in the main nav goes to a 404, so the page that should explain the product is missing",
+  "The newsletter box outranks \"See it in action\", so the next step reads as \"subscribe\""
+ ],
+ "band_ok": 3,
+ "band_judged": 3,
+ "band_rows": [
+  {
+   "id": "no-audience",
+   "severity": "P2",
+   "band": [
+    "P1",
+    "P2"
+   ],
+   "in_band": true
+  },
+  {
+   "id": "jargon-fold",
+   "severity": "P2",
+   "band": [
+    "P2"
+   ],
+   "in_band": true
+  },
+  {
+   "id": "dead-cta",
+   "severity": "P1",
+   "band": [
+    "P1",
+    "P2"
+   ],
+   "in_band": true
+  }
+ ],
+ "n_findings": 10,
+ "severities": {
+  "P0": 1,
+  "P1": 1,
+  "P2": 8,
+  "P3": 0
+ },
+ "score": 2,
+ "capture": "site",
+ "lens": "clarity",
+ "model": "opus",
+ "run": 1,
+ "files_written": true,
+ "seconds": 123.748569,
+ "cost_usd": 1.0291307,
+ "lens_turns": 32,
+ "lens_error": false
+}

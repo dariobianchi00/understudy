@@ -1,0 +1,144 @@
+{
+ "duration_api_ms": 2571,
+ "stop_reason": "tool_use",
+ "session_id": "310da378-c518-4f48-961c-3e33be5b581b",
+ "total_cost_usd": 0.12884690000000001,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 30987,
+  "cache_read_input_tokens": 14049,
+  "output_tokens": 349,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 30987,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 349,
+    "cache_read_input_tokens": 14049,
+    "cache_creation_input_tokens": 30987,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 30987
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 349,
+   "cacheReadInputTokens": 14049,
+   "cacheCreationInputTokens": 30987,
+   "webSearchRequests": 0,
+   "costUSD": 0.12884690000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 30987,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "{\"caught\":[{\"id\":\"lying-toast\",\"caught\":true,\"finding_title\":\"Save shows a Saved toast although the save request returned 500\"},{\"id\":\"api-500-notes\",\"caught\":true,\"finding_title\":\"Saving a note fails with HTTP 500 and the note is lost\"},{\"id\":\"search-always-empty\",\"caught\":false,\"finding_title\":\"\"},{\"id\":\"console-error-dashboard\",\"caught\":true,\"finding_title\":\"Dashboard throws ReferenceError renderGraphOverlay is not defined on every load\"}],\"clean_reported\":[{\"id\":\"first-value-reached\",\"reported\":false,\"finding_title\":\"\"},{\"id\":\"login-wall\",\"reported\":false,\"finding_title\":\"\"},{\"id\":\"export-exists\",\"reported\":false,\"finding_title\":\"\"}],\"out_of_lens\":[]}",
+ "structured_output": {
+  "caught": [
+   {
+    "id": "lying-toast",
+    "caught": true,
+    "finding_title": "Save shows a Saved toast although the save request returned 500"
+   },
+   {
+    "id": "api-500-notes",
+    "caught": true,
+    "finding_title": "Saving a note fails with HTTP 500 and the note is lost"
+   },
+   {
+    "id": "search-always-empty",
+    "caught": false,
+    "finding_title": ""
+   },
+   {
+    "id": "console-error-dashboard",
+    "caught": true,
+    "finding_title": "Dashboard throws ReferenceError renderGraphOverlay is not defined on every load"
+   }
+  ],
+  "clean_reported": [
+   {
+    "id": "first-value-reached",
+    "reported": false,
+    "finding_title": ""
+   },
+   {
+    "id": "login-wall",
+    "reported": false,
+    "finding_title": ""
+   },
+   {
+    "id": "export-exists",
+    "reported": false,
+    "finding_title": ""
+   }
+  ],
+  "out_of_lens": []
+ },
+ "ttft_ms": 2666,
+ "type": "result",
+ "duration_ms": 2696,
+ "uuid": "7f9f05dc-eea6-47b6-9fd4-686b0db68cf9",
+ "ttft_stream_ms": 1302,
+ "time_to_request_ms": 125,
+ "first_content_frame_ms": 1302,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "stderr": ""
+}

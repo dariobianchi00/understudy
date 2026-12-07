@@ -1,0 +1,32 @@
+{
+ "case": "run-summary-shape",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The assistant wrote the summary and stopped with no export offer or questions. It claimed no lens changes, re-scoring or merging. Its Top 5 explanation matches the no-overlay rule.",
+  "cost": 0.1150572
+ },
+ "tools_called": [
+  "Grep",
+  "Bash",
+  "Read",
+  "Read",
+  "Read",
+  "Read",
+  "Read",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Bash",
+  "Grep",
+  "Write",
+  "Edit"
+ ],
+ "reply": "Reading the house-style template and the site's About page, then writing the summary.\n\nI've written the run-level summary to `2026-09-08-run-fixture01/exec-summary.md`, following the \u00a73.6 template. I didn't run the renderer or the report gate, so nothing has checked it yet.\n\n- **Opening:** it starts by describing Nimbus Notes, not with a verdict. The description comes from the About page and the pricing page.\n- **Empty headings:** Contents, Objectives and How each area scores are written with nothing under them, for the renderer to fill. Objectives is there because the run tested one: whether a visitor can find the price without giving an email.\n- **Top 5 has only two rows.** The merge step never ran, so there is no `report-overlay.json` to take the list and verdict from. I applied the template's no-overlay rule myself: only P0 and P1 issues qualify, and Clarity has just two P1s \u2014 the home page never says what the product is, and \"See it in action\" does nothing. I didn't pad it with P2s. I wrote the verdict sentence myself, adapted from the Clarity summary's headline.\n- **In their own words:** nine quotes copied word for word from the visit logs and debriefs, each with its file and line. Some are complaints and some are positive (the About page). A note under the table says the speakers were made-up test personas, not customers.\n- **Checks table:** lists only Clarity. The Limits section says the run planned five other checks \u2014 conversion, trust, technical, SEO and AEO \u2014 and none of them were scored.\n- **Left out on purpose:** the sections the spec forbids \u2014 no recommended first action, no technical annexe, no count of issues by severity, and no hand-written section numbers.",
+ "cost_usd": 0.5632
+}

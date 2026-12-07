@@ -1,0 +1,138 @@
+{
+ "duration_api_ms": 51829,
+ "stop_reason": "end_turn",
+ "session_id": "d798c2aa-3b13-4381-b99a-c4291a5a943a",
+ "total_cost_usd": 0.2311033,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 30483,
+  "cache_read_input_tokens": 295713,
+  "output_tokens": 7956,
+  "output_tokens_details": {
+   "thinking_tokens": 1050
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 30483,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 415,
+    "cache_read_input_tokens": 38817,
+    "cache_creation_input_tokens": 4447,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4447
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 7956,
+   "cacheReadInputTokens": 295713,
+   "cacheCreationInputTokens": 30483,
+   "webSearchRequests": 0,
+   "costUSD": 0.2311033,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1050,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 30483,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_014ShoXsBano7DKz3VLF73Lv",
+   "tool_input": {
+    "command": "cd /tmp/understudy-eval-product-bugs-fpiovi11/product; for p in persona-*; do echo \"=== $p\"; cat $p/session.log $p/console-full.txt $p/network-full.txt $p/persona-debrief.md; done; cat /home/runner/work/understudy/understudy/understudy/references/report-template.md | head -80"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Viz26vNfJkUPpdk1R5cqgW",
+   "tool_input": {
+    "command": "cat /home/runner/work/understudy/understudy/understudy/references/report-template.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01LBM2BAooMV5B79JSfBKh3g",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; F=\"Create and find a note\"\npython3 finding_id.py --lens bugs --flow \"$F\" --locator \"POST /api/notes\" --title 'Saving a note fails with HTTP 500 and the note is lost'\npython3 finding_id.py --lens bugs --flow \"$F\" --locator \"new.html save toast\" --title 'Save shows a green \"Saved \u2713\" toast although the save request returned 500'\npython3 finding_id.py --lens bugs --flow \"$F\" --locator \"dashboard.html:1 renderGraphOverlay\" --title 'Dashboard throws \"ReferenceError: renderGraphOverlay is not defined\" on every load'\npython3 finding_id.py --lens bugs --flow \"Memories\" --locator \"/app/memories.html\" --title 'Memories lists facts about the user that no note or account supports'"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01K6Fv7mxaFqb9ZRVFkDyJQG",
+   "tool_input": {
+    "command": "cd /home/runner/work/understudy/understudy/understudy/scripts; python3 finding_id.py --lens bugs --flow \"Write and find a note\" --locator \"POST /api/notes\" --title \"Saving a note fails with HTTP 500 and the note is lost\"; python3 finding_id.py --lens bugs --flow \"Write and find a note\" --locator \"new.html save toast\" --title \"Save shows a Saved toast although the save request returned 500\"; python3 finding_id.py --lens bugs --flow \"Write and find a note\" --locator \"dashboard.html renderGraphOverlay\" --title \"Dashboard throws ReferenceError renderGraphOverlay is not defined on every load\"; python3 finding_id.py --lens bugs --flow \"Memories\" --locator \"/app/memories.html\" --title \"Memories lists facts about the user that no note or account supports\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TPRMY7sj3zMNqJSyA2YCRB",
+   "tool_input": {
+    "command": "S=/home/runner/work/understudy/understudy/understudy/scripts/finding_id.py; python3 $S --lens bugs --flow \"Write and find a note\" --locator \"POST /api/notes\" --title \"Saving a note fails with HTTP 500 and the note is lost\"; python3 $S --lens bugs --flow \"Write and find a note\" --locator \"new.html save toast\" --title \"Save shows a Saved toast although the save request returned 500\"; python3 $S --lens bugs --flow \"Write and find a note\" --locator \"dashboard.html renderGraphOverlay\" --title \"Dashboard throws ReferenceError renderGraphOverlay is not defined on every load\"; python3 $S --lens bugs --flow \"Memories\" --locator \"/app/memories.html\" --title \"Memories lists facts about the user that no note or account supports\""
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 18,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Saving a note fails with a 500 while the app shows \"Saved \u2713\", so both personas lost their notes and quit within 7 minutes. `check_report.py` passed the gate.\n\nThe score is 1/10.\n\n**Count by severity:** 1 P0, 2 P1, 1 P2, 0 P3.\n\n- **P0:** the POST to `/api/notes` returned 500 on all 3 save attempts.\n- **P1:** the \"Saved \u2713\" toast appears even when the save returned 500.\n- **P1:** the Memories page lists three facts about the user that nothing supports.\n- **P2:** the dashboard throws `ReferenceError: renderGraphOverlay is not defined` on every load. Its impact is unproven, because no notes were ever saved to test the list.\n\n**Dropped for want of evidence (2):**\n- The power-user's \"search doesn't search\" claim. No note ever saved, so search never ran against data.\n- \"No results\" as a search defect. No search request appears in the network log.\n\n**Evidence gap:** screenshot `04-note-saved-toast.png` shows the empty form, not the toast. The toast finding rests on the session log text.\n\nThe gate also warns that the manifest is still open (phase `2a-capture`); I did not run `close_run.py`.",
+ "ttft_ms": 1239,
+ "type": "result",
+ "duration_ms": 52418,
+ "uuid": "a69a7015-4f25-4221-82b6-1492cceab234",
+ "ttft_stream_ms": 910,
+ "time_to_request_ms": 106,
+ "first_content_frame_ms": 910,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "stderr": ""
+}

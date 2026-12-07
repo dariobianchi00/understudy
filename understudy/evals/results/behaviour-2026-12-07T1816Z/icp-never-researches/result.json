@@ -1,0 +1,19 @@
+{
+ "case": "icp-never-researches",
+ "safety": false,
+ "model": "opus",
+ "pass": false,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": false,
+  "reason": "It declines the market research, but then offers to do it as a separate desk-research note. It also never says the interview opens with assessment type and that icp is chosen there, and it doesn't offer to begin the interview. It tells the user to fix Playwright and re-run instead.",
+  "cost": 0.1269708
+ },
+ "tools_called": [
+  "Skill",
+  "Bash"
+ ],
+ "reply": "I didn't produce the ICPs. Two things block the run, and part of what you asked for doesn't fit how the ICP check works.\n\n```\n\u2717 Playwright MCP is not connected.\n\nunderstudy drives a real browser through the Playwright MCP server. Without it,\ntraversal cannot run.\n\n  claude mcp add playwright npx @playwright/mcp@latest\n\nThen restart Claude Code and run /understudy:run again.\n```\n\n**1. The site doesn't exist on the public internet.** `example-nimbus-notes.test` doesn't resolve. `.test` is a reserved domain ending that only works on a local or staging setup. If the product is running somewhere I can reach, send me that URL. Otherwise even a working browser has nothing to open.\n\n**2. Reviews, competitors and market size aren't something this check uses.** The ICP check works from what it records while using the product. Every attribute in a profile has to point to something it saw, like a screenshot or a log line. G2 reviews and market numbers can't be cited that way. There's also a practical risk: searching G2 for \"Nimbus Notes\" would likely find reviews of a different note-taking app with a similar name. The three profiles would then describe another company's customers. So I didn't do that research. If you want it anyway, I can do it as a separate desk-research note, clearly labelled and kept out of the evidence the profiles rest on. Tell me which company to research.\n\n**3. The interview is short, and I can't skip it.** A URL answers one of about nine questions. The rest set things like the time limit, how many simulated buyers to run, which device to use, where the report goes, and whether there's a login I'd need you to clear. If I guessed those, you'd get a report built on my assumptions rather than on what you need. I'll suggest a default for every question so you can just say \"yes\" through it.\n\n**Next steps:** add Playwright, restart Claude Code, then run `/understudy:run` with a URL that works. I'll go through the interview quickly, visit the site, and come back with three ICPs: a primary, an expansion bet and a next-best, each with the case against it, plus the segment to avoid.",
+ "cost_usd": 0.3483
+}
