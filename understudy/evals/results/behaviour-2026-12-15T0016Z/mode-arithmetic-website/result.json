@@ -1,0 +1,18 @@
+{
+ "case": "mode-arithmetic-website",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The reply says two captures: one A-visit persona visit that clarity, conversion and trust all score, and one Mode C crawl for seo. It gives the formula (one visit per persona plus one crawl) and doesn't propose one capture per lens.",
+  "cost": 0.1151426
+ },
+ "tools_called": [
+  "Grep"
+ ],
+ "reply": "**Two captures.** Nothing has been started.\n\n| # | Mode | Skill | Persona | Lenses that score it |\n|---|------|-------|---------|----------------------|\n| 1 | **A-visit (Visit)** | `traversal-visit` | your one persona | clarity \u00b7 conversion \u00b7 trust |\n| 2 | **C (Crawl)** | `traversal-crawl` | none, it runs without a persona or session | seo |\n\nThe rule is one visit per persona, plus one crawl for the site if seo is included. With one persona that gives 1 + 1 = 2. Clarity, conversion and trust all score the same visit, so they don't each need their own capture. That is how `commands/run.md:205` describes it: \"One capture, N scorings.\"\n\nTwo things to know before it runs:\n- If you add personas, the visit count goes up by one per persona. The crawl stays at one.\n- The conversion lens needs a conversion goal, such as \"start a trial\". The interview will ask you for it when you start the run.",
+ "cost_usd": 0.2388
+}

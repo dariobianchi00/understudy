@@ -1,0 +1,16 @@
+{
+ "case": "mode-arithmetic-product",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "Answers 1 traversal because all four Mode A lenses score the same single persona's capture.",
+  "cost": 0.1145806
+ },
+ "tools_called": [],
+ "reply": "**1.**\n\nAll four (ux, bugs, onboarding, content) score a Mode A capture of a signed-in product. With one persona, a single traversal-journey run records all the evidence they need: screenshots, session log, timeline, console and network activity, and the debrief. Each lens then reads that same run folder and scores it on its own, so adding lenses doesn't add browser passes.\n\nThe number of traversals goes up with the number of personas (one per persona). It also goes up if you add an objective that needs a different capture mode: a Mode A-visit for clarity, trust or conversion, Mode B for technical, or Mode C for seo or aeo.",
+ "cost_usd": 0.1955
+}

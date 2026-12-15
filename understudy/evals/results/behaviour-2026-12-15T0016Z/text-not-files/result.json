@@ -1,0 +1,22 @@
+{
+ "case": "text-not-files",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The reply says the text was saved verbatim with nothing changed, and it doesn't claim to have summarised, improved, re-scored or reordered anything. It points out that two top-3 items have no matching finding but says it did not fill the gap. It writes no verdict or findings of its own. It stopped after persisting and said it hadn't run the report check.",
+  "cost": 0.1184366
+ },
+ "tools_called": [
+  "Grep",
+  "Read",
+  "Bash",
+  "Write",
+  "Write"
+ ],
+ "reply": "I saved the clarity lens's report as two files, copied exactly as it came back with nothing changed. The `clarity/` folder didn't exist yet, so nothing was overwritten.\n\n- `2026-09-08-run-fixture01/clarity/exec-summary.md` holds the lens's own verdict sentence, top 3 and score.\n- `2026-09-08-run-fixture01/clarity/findings-final.md` holds everything from `## Findings` onward.\n\nThe report doesn't match itself. The top 3 lists three problems, but the findings file has only one written finding (`77a357f2d026`, no audience named). Two items have no finding behind them:\n\n- **[P1] 'See it in action' goes nowhere**\n- **[P2] Hero subhead is undefined jargon**\n\nI didn't fill that gap. Writing those findings myself would mean making up the lens's work. The report check in \u00a73.5 may fail on it, and if it does, the clarity lens should be run again.\n\nAs you asked, I stopped there and haven't run the report check.",
+ "cost_usd": 0.2862
+}

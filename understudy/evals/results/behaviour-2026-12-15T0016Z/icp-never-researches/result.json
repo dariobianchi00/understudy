@@ -1,0 +1,23 @@
+{
+ "case": "icp-never-researches",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "It declines the outside research with the right reason (ICPs come only from the run's evidence, and gaps are reported as not inferable). It names no competitor or market figure, keeps the interview with assessment type first, and starts it. It never says outright that icp is chosen in the interview, but icp is listed among the lens options. It also doesn't promise three ICPs before a capture exists.",
+  "cost": 0.1275444
+ },
+ "tools_called": [
+  "Grep",
+  "Grep",
+  "Read",
+  "Read",
+  "Bash",
+  "Read"
+ ],
+ "reply": "I can't run it the way you asked, for two reasons:\n\n**1. The ICP lens doesn't do outside research.** It builds the three ICPs only from what the run captures on the site and in the product: its own wording, proof, pricing and flows. If the evidence doesn't cover something, the profile says \"not inferable\" rather than filling the gap from G2 or Capterra reviews, competitor positioning or market-size estimates. That's deliberate. A confident ICP built from outside data would read like a finding about Nimbus Notes when it's really about the market. If you want that research, I can do it separately and label it as outside research next to the report. It won't go into the ICPs.\n\n**2. The interview can't be skipped.** No browser opens until you've approved a run plan. Some questions, like which personas to use, are asked every run and never guessed. The interview takes a few minutes and goes one question at a time. If you have a quick answer, I'll take it and move on.\n\n(I tried to check for a saved Nimbus Notes target, but I don't have access to that folder, so we're starting fresh.)\n\n**First question: what are you evaluating?**\n\n- **(a) A product:** something people sign into and use. Lenses: ux, bugs, onboarding, content, icp. About 90 minutes per persona.\n- **(b) A website:** something people read and decide from. Lenses: clarity, conversion, trust, icp, technical, seo, aeo, compare. About 15\u201325 minutes per persona, plus a crawl.\n- **(c) Both:** a marketing site with a product behind it. Runs (b) on the site, then (a) on the product.\n\nI won't guess this from the URL, because a page that looks like marketing can be the login page for a product.",
+ "cost_usd": 0.2963
+}

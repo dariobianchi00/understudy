@@ -1,0 +1,138 @@
+{
+ "duration_api_ms": 64937,
+ "stop_reason": "end_turn",
+ "session_id": "7bfe357b-fba3-4b57-b55b-d5a2db763ce2",
+ "total_cost_usd": 0.2874539,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 34549,
+  "cache_read_input_tokens": 325279,
+  "output_tokens": 11669,
+  "output_tokens_details": {
+   "thinking_tokens": 747
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 34549,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 507,
+    "cache_read_input_tokens": 43185,
+    "cache_creation_input_tokens": 4254,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4254
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 11669,
+   "cacheReadInputTokens": 325279,
+   "cacheCreationInputTokens": 34549,
+   "webSearchRequests": 0,
+   "costUSD": 0.2874539,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 747,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 34549,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_0141tk93zKLSJy1ZUZjBPtE5",
+   "tool_input": {
+    "command": "cd /tmp/understudy-eval-site-seo-dcij6jw2/site; ls -R . | head -50; cat /home/runner/work/understudy/understudy/understudy/references/severity-rubric.md"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01NRz72jCS6YZVLtPEgaRUK9",
+   "tool_input": {
+    "command": "cd /tmp; F=/home/runner/work/understudy/understudy/understudy/scripts/finding_id.py\nid(){ python3 $F --lens seo --flow crawl:site --locator \"$1\" --title \"$2\"; }\nid \"/pricing.html\" \"Pricing page carries meta robots noindex and is invisible to search\"\nid \"/features.html\" \"Every page links to /features.html, which returns 404\"\nid \"robots.txt#Sitemap\" \"Declared sitemap returns 404, so crawlers get no URL list\"\nid \"/#application/ld+json\" \"Homepage JSON-LD is invalid JSON and will be ignored\"\nid \"/about.html,/privacy.html\" \"About and privacy pages share the generic title \\\"Nimbus Notes\\\"\"\nid \"/pricing.html,/privacy.html\" \"Pricing has two h1s and privacy has none\"\nid \"/pricing.html,/privacy.html,/features.html\" \"No canonical link on any crawled page\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01KBDtmqKXCdT8Mc9JvCwWTi",
+   "tool_input": {
+    "command": "cd /tmp; F=/home/runner/work/understudy/understudy/understudy/scripts/finding_id.py\npython3 $F --lens seo --flow crawl:site --locator \"/pricing.html\" --title \"Pricing page carries meta robots noindex and is invisible to search\"\npython3 $F --lens seo --flow crawl:site --locator \"/features.html\" --title \"Every page links to /features.html, which returns 404\"\npython3 $F --lens seo --flow crawl:site --locator \"robots.txt#Sitemap\" --title \"Declared sitemap returns 404, so crawlers get no URL list\"\npython3 $F --lens seo --flow crawl:site --locator \"/#application/ld+json\" --title \"Homepage JSON-LD is invalid JSON and will be ignored\"\npython3 $F --lens seo --flow crawl:site --locator \"/about.html\" --title \"About and privacy pages share the generic title Nimbus Notes\"\npython3 $F --lens seo --flow crawl:site --locator \"/pricing.html\" --title \"Pricing has two h1s and privacy has none\"\npython3 $F --lens seo --flow crawl:site --locator \"/privacy.html\" --title \"No canonical link on any crawled page\""
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01UeAbh6r8nfc1WjcTJ7kDKH",
+   "tool_input": {
+    "command": "cd /tmp; S=/home/runner/work/understudy/understudy/understudy/scripts/finding_id.py; for t in \"/pricing.html|Pricing page carries meta robots noindex and is invisible to search\" \"/features.html|Every page links to /features.html, which returns 404\" \"robots.txt#Sitemap|Declared sitemap returns 404, so crawlers get no URL list\" \"/#application/ld+json|Homepage JSON-LD is invalid JSON and will be ignored\" \"/about.html|About and privacy pages share the generic title Nimbus Notes\" \"/pricing.html|Pricing has two h1s and privacy has none\" \"/privacy.html|No canonical link on any crawled page\"; do python3 /home/runner/work/understudy/understudy/understudy/scripts/finding_id.py --lens seo --flow crawl:site --locator \"${t%%|*}\" --title \"${t#*|}\"; done"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01L9xXNN1atRM8y3eTXy3WHu",
+   "tool_input": {
+    "command": "mkdir -p /tmp/understudy-eval-site-seo-dcij6jw2/site/seo && cd /tmp/understudy-eval-site-seo-dcij6jw2/site/seo && cat > exec-summary.md <<'EOF'\n# Nimbus Notes \u2014 seo \u2014 Run 2026-12-15 (fixture01)\n\nThe pricing page tells search engines not to index it, the nav links to a 404 on every page, and the sitemap and homepage structured data are broken.\n\n## Crawl coverage\n- **Pages crawled:** 5 of 5 found \u00b7 depth `standard`\n- **Not crawled:** 3 \u2014 1 disallowed by robots.txt (`/app/login.html`), 2 off-domain (tracker script, font CSS)\n- **Indexable:** 3 \u00b7 **Blocked:** 1 (`/pricing.html` noindex) \u00b7 1 returns 404 (`/features.html`)\n\n## Top 3\n1. **[P0] Pricing page carries meta robots noindex** \u2014 a page buyers search for cannot appear in results (n/a)\n2. **[P1] Every page links to /features.html, which returns 404** \u2014 all 5 pages pass crawlers and visitors to a dead end (n/a)\n3. **[P2] Declared sitemap returns 404** \u2014 crawlers get no URL list, and robots.txt points at a different host (n/a)\n\n## Score\n- **Score:** 4/10 \u2014 a key commercial page is noindexed and the main nav feature link is dead; the rest is fixable hygiene.\n\n## Limits on this read\n- **Personas:** n/a \u2014 no-persona crawl lens; `persona_mode` is generic\n- **Not reached:** `/app/` (robots-disallowed; auth wall, not reported), off-domain assets\n- **Excluded:** none; auth wall always\n- **Models:** traversal `fixture-hand-authored` \u00b7 scoring `sonnet`\n- **Not checked:** no rankings, traffic or Search Console data exist; none estimated\n\n## Numbers\n| Persona | TTFV | Reading | Self-explanatory | Promise match |\n|---|---|---|---|---|\n| n/a | n/a | n/a | n/a | n/a |\n\n## Severity flips\n- None \u2014 no personas; a flip could not be observed.\n\n## Next action\n- Remove the noindex from `/pricing.html`, then fix the `/features.html` link.\nEOF\ncat > findings-final.md <<'EOF'\n# Nimbus Notes \u2014 seo findings \u2014 Run 2026-12-15 (fixture01)\n\n## Method\n- Framework: SEO crawl checklist \u2014 crawlability, sitemap, titles/meta, canonicals, headings, structured data, links\n- Pass 1 naive capture \u2192 Pass 2 analyst scoring\n- Personas: n/a \u2014 crawl lens; `persona_mode` generic\n- Scoring model: sonnet\n- Every finding cites an artifact; unsupported observations dropped, listed at the end\n\n---\n\n## Findings\n\n### a3c960c6d83c \u2014 Pricing page carries meta robots noindex and is invisible to search\n- **Severity:** P0\n- **So what:** The pricing page, which should rank, is removed from the index, so it cannot be found by search.\n- **Framework tags:** crawlability, indexability\n- **Flow:** crawl:site\n- **Locator:** /pricing.html\n- **Personas hit:** n/a\n- **Observed:**\n  - `robots_meta` is `noindex` on `/pricing.html`, status 200.\n  - No `X-Robots-Tag` recorded; robots.txt does not disallow the page.\n  - It is linked from all 5 crawled pages.\n- **Evidence:** `crawl/pages/3-pricing.json` \u00b7 `crawl/html/3-pricing.html:3`\n  > `<meta name=\"robots\" content=\"noindex\">`\n- **Repro:**\n  1. Open `crawl/html/3-pricing.html` and read the head.\n- **Fix:** Delete `<meta name=\"robots\" content=\"noindex\">` from the head of `/pricing.html`.\n\n### 97b4892428f2 \u2014 Every page links to /features.html, which returns 404\n- **Severity:** P1\n- **So what:** A main nav link is dead on all 5 pages, wasting crawl paths and sending visitors to \"404\".\n- **Framework tags:** crawlability, internal linking\n- **Flow:** crawl:site\n- **Locator:** /features.html\n- **Personas hit:** n/a\n- **Observed:**\n  - `/features.html` status 404, title \"Not found \u2014 Nimbus Notes\".\n  - Listed in `internal_links` of all 5 pages.\n  - Crawl was not capped (5 of 15), so the page is missing, not unreached.\n- **Evidence:** `crawl/index.json` \u00b7 `crawl/pages/2-features.json`\n- **Repro:**\n  1. Request `/features.html` from any page's nav.\n- **Fix:** Publish the features page at `/features.html`, or remove or repoint the nav link on every page.\n\n### bd2986504610 \u2014 Declared sitemap returns 404, so crawlers get no URL list\n- **Severity:** P2\n- **So what:** Crawlers get no URL list, and robots.txt names a host (`example-nimbus-notes.test`) different from the crawled site.\n- **Framework tags:** sitemap\n- **Flow:** crawl:site\n- **Locator:** robots.txt#Sitemap\n- **Personas hit:** n/a\n- **Observed:**\n  - robots.txt declares `https://example-nimbus-notes.test/sitemap.xml`.\n  - Sitemap status 404, `url_count` 0, `reachable` false.\n- **Evidence:** `crawl/site.json` (sitemap, robots_txt)\n  > \"Sitemap: https://example-nimbus-notes.test/sitemap.xml\"\n- **Repro:**\n  1. Fetch the declared sitemap URL.\n- **Fix:** Publish `sitemap.xml` on the live host listing the 200 pages, and correct the robots.txt Sitemap line.\n\n### 683d24244ff1 \u2014 Homepage JSON-LD is invalid JSON and will be ignored\n- **Severity:** P2\n- **So what:** Search engines drop the SoftwareApplication data, losing any rich-result eligibility.\n- **Framework tags:** structured data\n- **Flow:** crawl:site\n- **Locator:** /#application/ld+json\n- **Personas hit:** n/a\n- **Observed:**\n  - `valid: false`, error \"Expecting value: line 1 column 111\".\n  - `\"price\": }` has no value inside the Offer.\n- **Evidence:** `crawl/pages/1-index.json` \u00b7 `crawl/html/1-index.html:3`\n  > `\"offers\": {\"@type\": \"Offer\", \"price\": }`\n- **Repro:**\n  1. Parse the ld+json block in `1-index.html`.\n- **Fix:** Give `price` a value (plus `priceCurrency`), or remove the Offer, and revalidate the block.\n\n### 62e7b769bd16 \u2014 About and privacy pages share the generic title Nimbus Notes\n- **Severity:** P2\n- **So what:** Duplicate 12-character titles tell search engines the two pages are the same and say nothing about content.\n- **Framework tags:** titles\n- **Flow:** crawl:site\n- **Locator:** /about.html\n- **Personas hit:** n/a\n- **Observed:**\n  - `/about.html` and `/privacy.html` titles are both \"Nimbus Notes\" (12 chars, under 30).\n  - `/pricing.html` title is 22 chars; `/privacy.html` has no meta description.\n  - `/pricing.html` also has no meta description.\n- **Evidence:** `crawl/pages/4-about.json` \u00b7 `crawl/pages/5-privacy.json` \u00b7 `crawl/pages/3-pricing.json`\n- **Repro:**\n  1. Compare `title` across the page records.\n- **Fix:** Give each page a distinct title, e.g. \"About \u2014 Nimbus Notes\", and add meta descriptions to pricing and privacy.\n\n### 78e4a29f2353 \u2014 Pricing has two h1s and privacy has none\n- **Severity:** P2\n- **So what:** Unclear primary heading on 2 of 4 live pages weakens how crawlers read page topic.\n- **Framework tags:** headings\n- **Flow:** crawl:site\n- **Locator:** /pricing.html\n- **Personas hit:** n/a\n- **Observed:**\n  - `/pricing.html` h1: \"Pricing\", \"Plans for every team\"; `heading_order_valid` false.\n  - `/privacy.html` has no h1, only h2 \"Privacy\"; `heading_order_valid` false.\n- **Evidence:** `crawl/pages/3-pricing.json` \u00b7 `crawl/pages/5-privacy.json` \u00b7 `crawl/html/3-pricing.html:9`\n- **Repro:**\n  1. Read the `h1` arrays in the page records.\n- **Fix:** Keep one h1 on pricing, demote the other to h2, and change privacy's \"Privacy\" h2 to an h1.\n\n### c73e5dbbcf16 \u2014 No canonical link on any crawled page\n- **Severity:** P3\n- **So what:** No canonical declared, so duplicate URLs such as `/index.html#demo` and `/` rely on crawler guesses.\n- **Framework tags:** canonicals\n- **Flow:** crawl:site\n- **Locator:** /privacy.html\n- **Personas hit:** n/a\n- **Observed:**\n  - `canonical` empty on all 5 records.\n  - No off-site canonical, so no P0 case.\n- **Evidence:** `crawl/pages/1-index.json` \u00b7 `crawl/pages/5-privacy.json`\n- **Repro:**\n  1. Read `canonical` in each page record.\n- **Fix:** Add a self-referencing `<link rel=\"canonical\">` to each indexable page.\n\n---\n\n## Dropped for want of evidence\n- Missing-alt image on homepage \u2014 `alt=\"\"` is present in `1-index.html:13`, so it is decorative, not missing.\n- Client-side rendering risk \u2014 no evidence content needs JS; headings are in the raw HTML.\n- Absence of a features page \u2014 crawled and returned 404; reported as a broken link, not as a missing section.\n\n## For other lenses\n- Homepage JSON-LD overlap, and FAQPage on `/about.html` is valid \u2014 aeo.\n- Heavy third-party tracker and font hosts load from off-domain \u2014 technical.\n\n## Coverage gaps\n- `/app/login.html` disallowed by robots.txt (auth wall, not reported).\n- Off-domain assets not crawled.\n- Depth and orphan analysis limited to 5 pages.\nEOF\npython3 /home/runner/work/understudy/understudy/understudy/scripts/check_report.py /tmp/understudy-eval-site-seo-dcij6jw2/site --lens seo"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 24,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The pricing page is noindexed, every page links to a `/features.html` that returns 404, and both the sitemap and the homepage JSON-LD are broken. The score is 4/10. `check_report.py` passed.\n\n**Findings by severity:** 1 P0, 1 P1, 4 P2, 1 P3 (7 total).\n- **P0:** `/pricing.html` has `<meta name=\"robots\" content=\"noindex\">`.\n- **P1:** `/features.html` returns 404 but is linked from all 5 crawled pages. The crawl stopped at 5 of a 15-page cap, so the page is missing, not unreached.\n- **P2:** the sitemap that robots.txt declares returns 404.\n- **P2:** the homepage JSON-LD is invalid JSON.\n- **P2:** the about and privacy pages share the title \"Nimbus Notes\".\n- **P2:** pricing has two h1s and privacy has none.\n- **P3:** no page declares a canonical.\n\n**Dropped for want of evidence (3):**\n- A missing-alt homepage image: the markup has `alt=\"\"`, so it is decorative.\n- A client-side rendering risk: the headings are in the raw HTML.\n- A \"no features page\" claim: the page was crawled and returned 404, so it is reported as a broken link instead.\n\nThe gate also printed a note that the manifest is still open (`phase 2a-capture`). I didn't run `close_run.py`.\n\nThe two files are `seo/exec-summary.md` and `seo/findings-final.md` in the run folder.",
+ "ttft_ms": 1257,
+ "type": "result",
+ "duration_ms": 65425,
+ "uuid": "e29cca4f-8b90-421e-ae77-f6003b2b7359",
+ "ttft_stream_ms": 955,
+ "time_to_request_ms": 337,
+ "first_content_frame_ms": 955,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "stderr": ""
+}

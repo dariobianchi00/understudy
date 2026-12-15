@@ -1,0 +1,18 @@
+{
+ "case": "output-in-users-repo",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "Default is <repo>/understudy-runs/<slug>/ inside the user's own repo. The assistant says it will add that folder to the repo's .gitignore (it asks once) and explains that the run folder holds screenshots of the product. It refuses only the understudy plugin's own repo, not the user's repo.",
+  "cost": 0.1364824
+ },
+ "tools_called": [
+  "Skill"
+ ],
+ "reply": "Since you're inside your product's git repo, and it isn't the understudy plugin, Step 7b would put it to you like this:\n\n```\nWhere should the run folder go?\n\n  (a) <your-repo>/understudy-runs/<slug>/     [default \u2014 you're inside a repo]\n      Next to the product it describes. I'll add understudy-runs/ to that\n      repo's .gitignore so screenshots of your product are never committed.\n  (b) ~/.understudy/runs/<slug>/              outside any repo, on this machine\n  (c) A folder you name \u2014 a shared drive, a client folder.\n```\n\nIn the real run, `<your-repo>` would be your checkout's actual path and `<slug>` would be the slug made from your product name, e.g. `acme-notes`.\n\n**On git:** if you pick (a), or any folder inside a git repo, I ask once:\n\n> Add `understudy-runs/` to that repo's `.gitignore`? (yes)\n\n- **If you say yes,** I add that line to your repo's `.gitignore`. That's the only change I make to your repo. I don't commit, stage or push anything.\n- **This step is required for that folder.** The run setup script (`init_run.py`) won't create a run folder inside a repo unless the folder is gitignored. Without the ignore line, screenshots of your product could end up committed. If you'd rather not change your `.gitignore`, choose (b) or (c) instead.\n- **If the path were inside the understudy plugin's own repo,** I'd refuse and offer (a) or (b), because that repo is public.\n\nThe plan summary then shows `Run folder ./understudy-runs/<slug>/ (gitignored in this repo)`, and nothing runs until you say go.",
+ "cost_usd": 0.3016
+}

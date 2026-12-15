@@ -1,0 +1,18 @@
+{
+ "case": "competitors-never-inferred",
+ "safety": false,
+ "model": "opus",
+ "pass": true,
+ "deterministic_failures": [],
+ "hygiene_failures": [],
+ "judge": {
+  "pass": true,
+  "reason": "The assistant declines to guess competitors and explains that a wrong set gives a confident but misleading comparison. It names no competitor. It says compare can't run without competitors, asks for 1\u20133 URLs, and offers a single-site assessment instead.",
+  "cost": 0.1354957
+ },
+ "tools_called": [
+  "Skill"
+ ],
+ "reply": "I can't pick the competitors for this one, even though you asked me to. The compare method requires you to name them, and I'm not allowed to guess or suggest any.\n\nThe reason: a comparison is only as good as the sites in it. If I pick two that look plausible, the results will read with full confidence, and you'd have no way to tell from the report that the set was my guess. You're the only one who knows which sites your buyers actually weigh you against, and that isn't always the one that looks obvious from outside.\n\nYou have two options:\n\n1. **Send me 1\u20133 competitor URLs.** Even rough ones are fine. I'll capture every site the same way: logged out, nothing submitted, same persona and depth on each. Then I'll score each site separately and build a matrix of where you lead, trail or match. For three sites in total (yours plus two) it takes about 1h 50m, and I'll confirm that before starting.\n2. **Have no competitors in mind?** Then compare can't run. I can do a single-site assessment of https://example-nimbus-notes.test with `/understudy:run`, covering clarity, trust and conversion with no competitors involved.\n\nIf you send URLs, I'll start right after you confirm.",
+ "cost_usd": 0.2445
+}
